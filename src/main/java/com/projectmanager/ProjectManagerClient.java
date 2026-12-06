@@ -9,7 +9,7 @@
  * @author     ProjectManager.com <support@projectmanager.com>
  *             
  * @copyright  2023-2026 ProjectManager.com, Inc.
- * @version    2026.162.255
+ * @version    2026.166.324
  * @link       https://github.com/projectmgr/projectmanager-sdk-java
  */
 
@@ -18,8 +18,10 @@ package com.projectmanager;
 
 import com.projectmanager.clients.ApiKeyClient;
 import com.projectmanager.clients.ChangesetClient;
+import com.projectmanager.clients.CountryClient;
 import com.projectmanager.clients.DiscussionClient;
 import com.projectmanager.clients.FileClient;
+import com.projectmanager.clients.HolidaysClient;
 import com.projectmanager.clients.HomeFileClient;
 import com.projectmanager.clients.HourlyRateClient;
 import com.projectmanager.clients.HourlyRatePeriodClient;
@@ -42,6 +44,13 @@ import com.projectmanager.clients.NptTagClient;
 import com.projectmanager.clients.NptTodosClient;
 import com.projectmanager.clients.ProjectClient;
 import com.projectmanager.clients.ProjectChargeCodeClient;
+import com.projectmanager.clients.ProjectCostClient;
+import com.projectmanager.clients.ProjectCostCategoryClient;
+import com.projectmanager.clients.ProjectCostCommentClient;
+import com.projectmanager.clients.ProjectCostFileClient;
+import com.projectmanager.clients.ProjectCostHistoryClient;
+import com.projectmanager.clients.ProjectCostTagClient;
+import com.projectmanager.clients.ProjectCostUnitClient;
 import com.projectmanager.clients.ProjectCustomerClient;
 import com.projectmanager.clients.ProjectFieldClient;
 import com.projectmanager.clients.ProjectFileClient;
@@ -63,6 +72,7 @@ import com.projectmanager.clients.TaskClient;
 import com.projectmanager.clients.TaskAssigneeClient;
 import com.projectmanager.clients.TaskFieldClient;
 import com.projectmanager.clients.TaskFileClient;
+import com.projectmanager.clients.TaskLinkClient;
 import com.projectmanager.clients.TaskMetadataClient;
 import com.projectmanager.clients.TaskRecurrencyClient;
 import com.projectmanager.clients.TaskStatusClient;
@@ -71,6 +81,7 @@ import com.projectmanager.clients.TaskTodoClient;
 import com.projectmanager.clients.TeamsClient;
 import com.projectmanager.clients.TimesheetClient;
 import com.projectmanager.clients.UserRoleClient;
+import com.projectmanager.clients.WorkloadClient;
 import com.projectmanager.clients.WorkSpaceClient;
 
 import org.jetbrains.annotations.NotNull;
@@ -86,8 +97,10 @@ public class ProjectManagerClient {
 
     private ApiKeyClient apiKey;
     private ChangesetClient changeset;
+    private CountryClient country;
     private DiscussionClient discussion;
     private FileClient file;
+    private HolidaysClient holidays;
     private HomeFileClient homeFile;
     private HourlyRateClient hourlyRate;
     private HourlyRatePeriodClient hourlyRatePeriod;
@@ -110,6 +123,13 @@ public class ProjectManagerClient {
     private NptTodosClient nptTodos;
     private ProjectClient project;
     private ProjectChargeCodeClient projectChargeCode;
+    private ProjectCostClient projectCost;
+    private ProjectCostCategoryClient projectCostCategory;
+    private ProjectCostCommentClient projectCostComment;
+    private ProjectCostFileClient projectCostFile;
+    private ProjectCostHistoryClient projectCostHistory;
+    private ProjectCostTagClient projectCostTag;
+    private ProjectCostUnitClient projectCostUnit;
     private ProjectCustomerClient projectCustomer;
     private ProjectFieldClient projectField;
     private ProjectFileClient projectFile;
@@ -131,6 +151,7 @@ public class ProjectManagerClient {
     private TaskAssigneeClient taskAssignee;
     private TaskFieldClient taskField;
     private TaskFileClient taskFile;
+    private TaskLinkClient taskLink;
     private TaskMetadataClient taskMetadata;
     private TaskRecurrencyClient taskRecurrency;
     private TaskStatusClient taskStatus;
@@ -139,6 +160,7 @@ public class ProjectManagerClient {
     private TeamsClient teams;
     private TimesheetClient timesheet;
     private UserRoleClient userRole;
+    private WorkloadClient workload;
     private WorkSpaceClient workSpace;
 
     private ProjectManagerClient(@NotNull String serverUri)
@@ -147,8 +169,10 @@ public class ProjectManagerClient {
 
         this.apiKey = new ApiKeyClient(this);
         this.changeset = new ChangesetClient(this);
+        this.country = new CountryClient(this);
         this.discussion = new DiscussionClient(this);
         this.file = new FileClient(this);
+        this.holidays = new HolidaysClient(this);
         this.homeFile = new HomeFileClient(this);
         this.hourlyRate = new HourlyRateClient(this);
         this.hourlyRatePeriod = new HourlyRatePeriodClient(this);
@@ -171,6 +195,13 @@ public class ProjectManagerClient {
         this.nptTodos = new NptTodosClient(this);
         this.project = new ProjectClient(this);
         this.projectChargeCode = new ProjectChargeCodeClient(this);
+        this.projectCost = new ProjectCostClient(this);
+        this.projectCostCategory = new ProjectCostCategoryClient(this);
+        this.projectCostComment = new ProjectCostCommentClient(this);
+        this.projectCostFile = new ProjectCostFileClient(this);
+        this.projectCostHistory = new ProjectCostHistoryClient(this);
+        this.projectCostTag = new ProjectCostTagClient(this);
+        this.projectCostUnit = new ProjectCostUnitClient(this);
         this.projectCustomer = new ProjectCustomerClient(this);
         this.projectField = new ProjectFieldClient(this);
         this.projectFile = new ProjectFileClient(this);
@@ -192,6 +223,7 @@ public class ProjectManagerClient {
         this.taskAssignee = new TaskAssigneeClient(this);
         this.taskField = new TaskFieldClient(this);
         this.taskFile = new TaskFileClient(this);
+        this.taskLink = new TaskLinkClient(this);
         this.taskMetadata = new TaskMetadataClient(this);
         this.taskRecurrency = new TaskRecurrencyClient(this);
         this.taskStatus = new TaskStatusClient(this);
@@ -200,6 +232,7 @@ public class ProjectManagerClient {
         this.teams = new TeamsClient(this);
         this.timesheet = new TimesheetClient(this);
         this.userRole = new UserRoleClient(this);
+        this.workload = new WorkloadClient(this);
         this.workSpace = new WorkSpaceClient(this);
     }
 
@@ -216,6 +249,12 @@ public class ProjectManagerClient {
      */
     public @NotNull ChangesetClient getChangesetClient() { return this.changeset; }
     /**
+     * A collection of API methods relating to Country
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.CountryClient client} methods in the API.
+     */
+    public @NotNull CountryClient getCountryClient() { return this.country; }
+    /**
      * A collection of API methods relating to Discussion
      *
      * @return A collection containing the {@link com.projectmanager.clients.DiscussionClient client} methods in the API.
@@ -227,6 +266,12 @@ public class ProjectManagerClient {
      * @return A collection containing the {@link com.projectmanager.clients.FileClient client} methods in the API.
      */
     public @NotNull FileClient getFileClient() { return this.file; }
+    /**
+     * A collection of API methods relating to Holidays
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.HolidaysClient client} methods in the API.
+     */
+    public @NotNull HolidaysClient getHolidaysClient() { return this.holidays; }
     /**
      * A collection of API methods relating to HomeFile
      *
@@ -360,6 +405,48 @@ public class ProjectManagerClient {
      */
     public @NotNull ProjectChargeCodeClient getProjectChargeCodeClient() { return this.projectChargeCode; }
     /**
+     * A collection of API methods relating to ProjectCost
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.ProjectCostClient client} methods in the API.
+     */
+    public @NotNull ProjectCostClient getProjectCostClient() { return this.projectCost; }
+    /**
+     * A collection of API methods relating to ProjectCostCategory
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.ProjectCostCategoryClient client} methods in the API.
+     */
+    public @NotNull ProjectCostCategoryClient getProjectCostCategoryClient() { return this.projectCostCategory; }
+    /**
+     * A collection of API methods relating to ProjectCostComment
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.ProjectCostCommentClient client} methods in the API.
+     */
+    public @NotNull ProjectCostCommentClient getProjectCostCommentClient() { return this.projectCostComment; }
+    /**
+     * A collection of API methods relating to ProjectCostFile
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.ProjectCostFileClient client} methods in the API.
+     */
+    public @NotNull ProjectCostFileClient getProjectCostFileClient() { return this.projectCostFile; }
+    /**
+     * A collection of API methods relating to ProjectCostHistory
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.ProjectCostHistoryClient client} methods in the API.
+     */
+    public @NotNull ProjectCostHistoryClient getProjectCostHistoryClient() { return this.projectCostHistory; }
+    /**
+     * A collection of API methods relating to ProjectCostTag
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.ProjectCostTagClient client} methods in the API.
+     */
+    public @NotNull ProjectCostTagClient getProjectCostTagClient() { return this.projectCostTag; }
+    /**
+     * A collection of API methods relating to ProjectCostUnit
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.ProjectCostUnitClient client} methods in the API.
+     */
+    public @NotNull ProjectCostUnitClient getProjectCostUnitClient() { return this.projectCostUnit; }
+    /**
      * A collection of API methods relating to ProjectCustomer
      *
      * @return A collection containing the {@link com.projectmanager.clients.ProjectCustomerClient client} methods in the API.
@@ -486,6 +573,12 @@ public class ProjectManagerClient {
      */
     public @NotNull TaskFileClient getTaskFileClient() { return this.taskFile; }
     /**
+     * A collection of API methods relating to TaskLink
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.TaskLinkClient client} methods in the API.
+     */
+    public @NotNull TaskLinkClient getTaskLinkClient() { return this.taskLink; }
+    /**
      * A collection of API methods relating to TaskMetadata
      *
      * @return A collection containing the {@link com.projectmanager.clients.TaskMetadataClient client} methods in the API.
@@ -533,6 +626,12 @@ public class ProjectManagerClient {
      * @return A collection containing the {@link com.projectmanager.clients.UserRoleClient client} methods in the API.
      */
     public @NotNull UserRoleClient getUserRoleClient() { return this.userRole; }
+    /**
+     * A collection of API methods relating to Workload
+     *
+     * @return A collection containing the {@link com.projectmanager.clients.WorkloadClient client} methods in the API.
+     */
+    public @NotNull WorkloadClient getWorkloadClient() { return this.workload; }
     /**
      * A collection of API methods relating to WorkSpace
      *
