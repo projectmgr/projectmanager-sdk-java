@@ -181,13 +181,23 @@ public class TaskCreateDto
      */
     public void setPlannedEffort(@Nullable Integer value) { this.plannedEffort = value; }
     /**
-     * The planned cost for this Task.  Cannot be negative.
+     * The planned cost for this Task.  Cannot be negative or more than 90,000,000,000,000.
+     *
+     * When project costs are on for the workspace, the Task's planned cost is the total of its
+     * planned project costs: a value sent here, 0 included, becomes the Task's one planned
+     * project cost once the Task is created.  It needs the "See hourly rates, costs and budgets"
+     * permission, and can have at most 2 decimal places.
      *
      * @return The field plannedCost
      */
     public @Nullable Double getPlannedCost() { return this.plannedCost; }
     /**
-     * The planned cost for this Task.  Cannot be negative.
+     * The planned cost for this Task.  Cannot be negative or more than 90,000,000,000,000.
+     *
+     * When project costs are on for the workspace, the Task's planned cost is the total of its
+     * planned project costs: a value sent here, 0 included, becomes the Task's one planned
+     * project cost once the Task is created.  It needs the "See hourly rates, costs and budgets"
+     * permission, and can have at most 2 decimal places.
      *
      * @param value The new value for plannedCost
      */
@@ -205,13 +215,23 @@ public class TaskCreateDto
      */
     public void setActualStartDate(@Nullable String value) { this.actualStartDate = value; }
     /**
-     * The actual cost of this Task to date, if known.
+     * The actual cost of this Task to date, if known.  Cannot be negative or more than 90,000,000,000,000.
+     *
+     * When project costs are on for the workspace, the Task's actual cost is the total of its
+     * actual project costs: a value sent here, 0 included, becomes the Task's one actual project
+     * cost once the Task is created.  It needs the "See hourly rates, costs and budgets"
+     * permission, and can have at most 2 decimal places.
      *
      * @return The field actualCost
      */
     public @Nullable Double getActualCost() { return this.actualCost; }
     /**
-     * The actual cost of this Task to date, if known.
+     * The actual cost of this Task to date, if known.  Cannot be negative or more than 90,000,000,000,000.
+     *
+     * When project costs are on for the workspace, the Task's actual cost is the total of its
+     * actual project costs: a value sent here, 0 included, becomes the Task's one actual project
+     * cost once the Task is created.  It needs the "See hourly rates, costs and budgets"
+     * permission, and can have at most 2 decimal places.
      *
      * @param value The new value for actualCost
      */
